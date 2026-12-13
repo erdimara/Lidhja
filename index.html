@@ -1,0 +1,52 @@
+<!doctype html><html lang="sq"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e"><title>Lidhja</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/192.png"><link rel="icon" href="icons/192.png">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="app">
+<aside id="side">
+ <header><h1>Lidhja</h1><button id="bInstall" hidden>Instalo</button><button id="bTheme" title="Tema">◐</button></header>
+ <div id="me">
+  <input id="myName" maxlength="30" placeholder="Emri yt" aria-label="Emri yt">
+  <div id="net">Po lidhem…</div>
+  <div class="row"><button id="bShare">Ftesa ime (QR)</button></div>
+  <form id="addForm" class="row"><input id="addId" placeholder="ID ose link i mikut" aria-label="ID e mikut"><button>Shto</button></form>
+ </div>
+ <ul id="contacts"></ul>
+</aside>
+<main id="main">
+ <div id="empty"><h2>Zgjidh një bisedë</h2><p>Dërgoji mikut ftesën tënde, ose vendos ID-në e tij. Mesazhet shkojnë drejt nga pajisja te pajisja.</p></div>
+ <section id="chat" hidden>
+  <header><button id="bBack" title="Kthehu">‹</button><div class="who"><b id="pName"></b><small id="pState"></small></div>
+   <button id="bCall" title="Thirrje zanore">📞</button><button id="bVideo" title="Video thirrje">🎥</button><button id="bMore" title="Më shumë">⋮</button></header>
+  <div id="menu" hidden>
+   <button data-a="search">🔎 Kërko</button><button data-a="board">🎨 Tabelë e përbashkët</button><button data-a="game">❌ Luaj X-O</button>
+   <button data-a="poll">📊 Sondazh</button><button data-a="loc">📍 Dërgo vendndodhjen</button><button data-a="sched">⏳ Kapsulë kohore</button>
+   <button data-a="ttl">💨 Mesazhe që zhduken</button><button data-a="lang">🌐 Gjuha ime (përkthim)</button><button data-a="safety">🔐 Kodi i sigurisë</button>
+   <button data-a="export">⬇️ Eksporto bisedën</button><button data-a="clear">🗑️ Fshi bisedën</button><button data-a="remove">🚫 Hiq kontaktin</button>
+  </div>
+  <input id="search" type="search" placeholder="Kërko në bisedë" hidden>
+  <ol id="msgs" aria-live="polite"></ol>
+  <div id="typing" hidden>po shkruan…</div>
+  <div id="ctx" hidden><span></span><button title="Anulo">✕</button></div>
+  <div id="emojis" hidden></div>
+  <form id="composer">
+   <button type="button" id="bEmoji" title="Emoji">🙂</button><button type="button" id="bFile" title="Skedar">📎</button>
+   <input type="file" id="file" hidden>
+   <textarea id="text" rows="1" placeholder="Mesazh" aria-label="Mesazh"></textarea>
+   <button type="button" id="bInk" title="Bojë e padukshme">🫥</button><button type="button" id="bDict" title="Diktim">🗣️</button>
+   <button type="button" id="bRec" title="Mesazh zanor">🎙️</button><button id="bSend" title="Dërgo">➤</button>
+  </form>
+ </section>
+</main>
+</div>
+<div id="call" hidden>
+ <video id="remoteV" autoplay playsinline></video><video id="localV" autoplay playsinline muted></video>
+ <div id="caption"></div><div id="callInfo"></div>
+ <div class="bar"><button id="cMic">🎤 Mikrofoni</button><button id="cCam">📷 Kamera</button><button id="cScreen">🖥️ Ekrani</button>
+ <button id="cFx">✨ Efekt</button><button id="cCap">💬 Titra live</button><button id="cEnd" class="danger">Mbyll</button></div>
+</div>
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<div id="toast" hidden></div>
+<script src="vendor/peerjs.min.js"></script><script src="vendor/qrcode.js"></script><script src="app.js"></script>
+</body></html>
