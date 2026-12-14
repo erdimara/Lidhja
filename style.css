@@ -39,3 +39,6 @@ code{overflow-wrap:anywhere;font-size:13px}
 #toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 14px;border-radius:10px;z-index:30;max-width:90vw}
 @media(max-width:700px){#app{grid-template-columns:1fr;grid-template-rows:100dvh;height:100dvh;overflow:hidden}main{display:none}#app.open #side{display:none}#app.open main{display:flex;height:100%;min-height:0;overflow:hidden}#bBack{display:block}#bDict{display:none}}
 a{color:var(--acc)}.msg audio{display:block}
+
+#chat svg{flex:none;max-width:100%;max-height:100%;display:block}
+#chat,#chat *{box-sizing:border-box}
